@@ -11,6 +11,7 @@ const navItems = [
   { label: "Press", href: "/press" },
   { label: "About", href: "/about" },
   { label: "CV", href: "/cv" },
+  { label: "NeuroGuessr", href: "/neuroguessr" },
 ];
 
 const researchItems = [

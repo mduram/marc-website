@@ -7,6 +7,7 @@ const links = [
   ["Press", "/press"],
   ["About", "/about"],
   ["CV", "/cv"],
+  ["NeuroGuessr", "/neuroguessr"],
 ];
 
 export default function SiteFooter() {
