@@ -1,142 +1,159 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import FigureSlot from "@/components/FigureSlot";
-import MediaFrame from "@/components/MediaFrame";
-import Navbar from "@/components/Navbar";
-import SiteFooter from "@/components/SiteFooter";
-import { modelSystems, researchProjects } from "@/data/research";
+import PlaybackControls from "@/components/PlaybackControls";
 
 export const metadata: Metadata = {
   title: "Research",
   description: "Research on how brain-wide activity shapes behavior and how circuits, neuromodulators, and drugs make that activity change.",
 };
 
-const methods = [
-  ["Futility-induced passivity using virtual reality", "Control the relationship between action and sensory feedback."],
-  ["Whole-brain imaging", "Follow distributed neural dynamics at cellular resolution."],
-  ["Electron microscopy", "Connect functional observations to circuit architecture."],
-  ["Optogenetic perturbation", "Test causal roles of defined neural and glial populations."],
-  ["Quantitative behavior", "Measure the structure and timing of behavioral change."],
-  ["Pharmacology", "Use compounds to perturb receptor and neuromodulatory pathways and follow the consequences across scales."],
-];
-
-const projectMedia = {
-  "behavioral-transitions": {
-    label: "Futility-induced passivity: a controlled switch from struggling to giving up",
-    tone: "orange" as const,
-    copyright: "© Marc Duque Ramírez",
-  },
-  "pharmacology-plasticity": {
-    label: "Astroglial activity following ketamine exposure",
-    tone: "violet" as const,
-    copyright: "© Duque et al. 2025",
-  },
-  anesthesia: {
-    label: "Whole-brain activity during propofol anesthesia",
-    tone: "cyan" as const,
-    copyright: "© Marc Duque Ramírez",
-  },
-};
-
 export default function ResearchPage() {
   return (
-    <main className="min-h-screen bg-[#080a0a] text-[#f4f1e8]">
-      <Navbar />
-
-      <header className="site-grid border-b border-white/15 pt-[4.75rem]">
-        <div className="page-shell grid gap-10 py-12 md:grid-cols-12 md:items-start md:py-16">
-          <div className="md:col-span-3 md:self-start">
-            <div className="border-t border-white/15 pt-4">
-              <p className="eyebrow text-[#ff8062]">Research index</p>
-              <p className="mt-3 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/25">Program 2022—present</p>
-            </div>
-          </div>
-          <div className="md:col-span-9">
-            <h1 className="page-title max-w-[12ch]">Neural dynamics and behavioral change.</h1>
-            <div className="mt-12 grid gap-8 border-t border-white/15 pt-8 lg:grid-cols-2">
-              <p className="body-copy text-white/58">How does ongoing activity across the brain influence what an animal does?</p>
-              <p className="body-copy text-white/45">How does activation of specific circuits, through neuromodulators and receptors, cause that activity to shift between states?</p>
-            </div>
+    <main tabIndex={-1} data-page="research">
+      <section className="band intro">
+        <div className="wrap">
+          <div className="ey">Research index &nbsp; / &nbsp; Program 2022—present</div>
+          <h1>Neural dynamics and behavioral change.</h1>
+          <div className="pair">
+            <p>How does ongoing activity across the brain influence what an animal does?</p>
+            <p>How does activation of specific circuits, through neuromodulators and receptors, cause that activity to shift between states?</p>
           </div>
         </div>
-      </header>
-
-      <section className="bg-[#0d100f]">
-        <div className="page-shell section-pad">
-          <div className="grid gap-12 md:grid-cols-12">
-            <div className="md:col-span-3"><p className="eyebrow text-white/35">Projects 01—03</p></div>
-            <div className="md:col-span-9"><h2 className="section-title max-w-[12ch]">Current projects</h2><p className="body-copy mt-8 max-w-3xl text-white/45">The work uses controlled behavior, whole-brain imaging, connectomics, and pharmacology to move between molecular mechanisms and changes in behavior.</p></div>
-          </div>
-
-          <div className="mt-16">
-            {researchProjects.map((project) => (
-              <article key={project.slug} className="grid gap-8 border-t border-white/15 py-12 lg:grid-cols-12 lg:py-16">
-                <div className="lg:col-span-1"><span className="font-mono text-xs text-[#ff8062]">{project.number}</span></div>
-                <div className="lg:col-span-5 lg:pr-8">
-                  <p className="eyebrow text-white/35">{project.eyebrow}</p>
-                  <h2 className="mt-5 text-4xl leading-[0.98] tracking-[-0.05em] md:text-5xl"><Link href={project.href} className="transition hover:text-[#ff8062]">{project.title}</Link></h2>
-                  <p className="mt-7 text-xl leading-8 text-white/72">{project.question}</p>
-                  <p className="mt-6 text-base leading-7 text-white/45">{project.description}</p>
-                  <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-white/28">
-                    {project.methods.slice(0, 4).map((method) => <span key={method}>{method}</span>)}
+      </section>
+      <section className="band">
+        <div className="wrap">
+          <div className="ey">Projects 01—03</div>
+          <h2>Current projects</h2>
+          <p>The work uses controlled behavior, whole-brain imaging, connectomics, and pharmacology to move between molecular mechanisms and changes in behavior.</p>
+          <div className="projects">
+            <div className="split project">
+              <div className="left">
+                <div className="ey">01 / Virtual reality · Behavior · Neuromodulation</div>
+                <h2><Link className="textlink" href="/research/behavioral-transitions">Futility-induced passivity <i>→</i></Link></h2>
+                <h3>How does evidence that an action is futile lead an animal to stop trying?</h3>
+                <p>A tail-free virtual-reality assay makes the switch from struggling to passivity experimentally accessible. Current work tests how the serotonergic dorsal raphe and downstream circuits compute futility and modulate this transition.</p>
+                <div className="terms">Futility-induced passivity using virtual reality · Whole-brain imaging · Electron microscopy · Optogenetics</div>
+                <Link className="jump" href="/research/behavioral-transitions">Open project <i>→</i></Link>
+              </div>
+              <div className="right">
+                <figure className="plate">
+                  <div className="frame">
+                    <video style={{ "--ratio": "640/360" } as React.CSSProperties} playsInline muted loop preload="metadata" aria-label="Futility-induced passivity in a tail-free virtual-reality assay" src="/media/research/behavioral-transitions/hero.mp4" poster="/media/research/behavioral-transitions/hero-poster.jpg" />
                   </div>
-                  <Link href={project.href} className="mt-9 inline-flex items-center gap-3 border border-white/20 px-5 py-3 text-sm text-white/65 transition hover:border-white/55 hover:text-white">Read the project <span>→</span></Link>
-                </div>
-                <div className="lg:col-span-6">
-                  {project.media.available ? (
-                    <MediaFrame
-                      number={project.number}
-                      label={projectMedia[project.slug as keyof typeof projectMedia].label}
-                      src={project.media.hero}
-                      type="video"
-                      alt={project.media.alt}
-                      poster={project.media.poster}
-                      tone={projectMedia[project.slug as keyof typeof projectMedia].tone}
-                      copyright={projectMedia[project.slug as keyof typeof projectMedia].copyright}
-                      fit="contain"
-                      className="h-full min-h-[25rem]"
-                    />
-                  ) : (
-                    <FigureSlot number={project.number} label="Whole-brain dynamics across induction and recovery" path={project.media.hero} tone="cyan" className="h-full min-h-[25rem]" />
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="paper-grid bg-[#8fc8d5] text-[#071011]">
-        <div className="page-shell section-pad grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-3"><p className="eyebrow text-black/42">Experimental toolkit</p></div>
-          <div className="md:col-span-9">
-            <h2 className="section-title max-w-[13ch]">Methods</h2>
-            <div className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-              {methods.map(([title, text]) => (
-                <div key={title} className="border-t border-black/18 py-6">
-                  <h3 className="text-lg tracking-[-0.025em] text-black/72">{title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-black/50">{text}</p>
-                </div>
-              ))}
+                  <PlaybackControls label="Seek through Futility-induced passivity in a tail-free virtual-reality assay" />
+                  <div className="points">
+                    <button aria-pressed="true" data-sec="0" data-note="Each swim changes the motion of the gratings.">Closed loop</button>
+                    <button aria-pressed="false" data-sec="18" data-note="Open loop. The gratings keep moving independently of the fish’s efforts.">Struggle</button>
+                    <button aria-pressed="false" data-sec="37" data-note="The fish stops swimming while the gratings keep moving.">Passivity</button>
+                  </div>
+                  <div className="cue">Each swim changes the motion of the gratings.</div>
+                  <figcaption>
+                    <span>Futility-induced passivity in a tail-free virtual-reality assay</span>
+                    <small>© Marc Duque Ramírez</small>
+                  </figcaption>
+                </figure>
+              </div>
             </div>
-            <Link href={modelSystems.href} className="group mt-12 grid gap-5 border-t border-black/22 py-7 sm:grid-cols-[0.38fr_0.62fr_auto] sm:items-center">
-              <h3 className="text-2xl tracking-[-0.04em]">Model organisms & imaging</h3>
-              <p className="text-sm leading-6 text-black/50">{modelSystems.description}</p>
-              <span className="text-2xl text-black/30 transition group-hover:translate-x-1 group-hover:text-black">→</span>
-            </Link>
+            <div className="split project">
+              <div className="left">
+                <div className="ey">02 / Ketamine · Astroglia · Plasticity</div>
+                <h2><Link className="textlink" href="/research/pharmacology-plasticity">Ketamine, astroglia, and persistent behavioral change <i>→</i></Link></h2>
+                <h3>How can one dose of ketamine produce a long-lasting change in the response to futility?</h3>
+                <p>A brief ketamine exposure produces a norepinephrine-dependent calcium response in astroglia and persistently suppresses futility-induced passivity after washout. The same behavioral assay is now being adapted for higher-throughput antidepressant screening.</p>
+                <div className="terms">Pharmacology · Circuit imaging · Quantitative behavior · Cellular signaling</div>
+                <Link className="jump" href="/research/pharmacology-plasticity">Open project <i>→</i></Link>
+              </div>
+              <div className="right">
+                <figure className="plate">
+                  <div className="frame">
+                    <video style={{ "--ratio": "1280/720" } as React.CSSProperties} playsInline muted loop preload="metadata" aria-label="Ketamine-evoked astroglial calcium activity" src="/media/research/pharmacology-plasticity/hero.mp4" poster="/media/research/pharmacology-plasticity/hero-poster.jpg" />
+                  </div>
+                  <PlaybackControls label="Seek through Ketamine-evoked astroglial calcium activity" />
+                  <figcaption>
+                    <span>Ketamine-evoked astroglial calcium activity</span>
+                    <small>© Duque et al. 2025</small>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div className="split project">
+              <div className="left">
+                <div className="ey">03 / Anesthesia · Whole-brain imaging · Recovery</div>
+                <h2><Link className="textlink" href="/research/anesthesia">General anesthesia across the whole brain <i>→</i></Link></h2>
+                <h3>How do anesthetic compounds move the whole brain into and out of a different state?</h3>
+                <p>I use whole-brain imaging to compare how anesthetic compounds with different molecular targets induce anesthesia and support recovery.</p>
+                <div className="terms">Whole-brain light-sheet imaging · Single-cell analysis · Pharmacology · Behavior</div>
+                <Link className="jump" href="/research/anesthesia">Open project <i>→</i></Link>
+              </div>
+              <div className="right">
+                <figure className="plate">
+                  <div className="frame">
+                    <video style={{ "--ratio": "864/486" } as React.CSSProperties} playsInline muted loop preload="metadata" aria-label="Whole-brain activity during propofol anesthesia" src="/media/research/anesthesia/hero.mp4" poster="/media/research/anesthesia/hero-poster.jpg" />
+                  </div>
+                  <PlaybackControls label="Seek through Whole-brain activity during propofol anesthesia" />
+                  <div className="points">
+                    <button aria-pressed="true" data-sec="5" data-note="During propofol exposure.">Propofol</button>
+                    <button aria-pressed="false" data-sec="7.2" data-note="Swimming stops during exposure.">Swims stop</button>
+                    <button aria-pressed="false" data-sec="15" data-note="Whole-brain activity after washout.">Washout</button>
+                    <button aria-pressed="false" data-sec="42" data-note="Swimming returns after washout.">Swims resume</button>
+                  </div>
+                  <div className="cue">During propofol exposure.</div>
+                  <figcaption>
+                    <span>Whole-brain activity during propofol anesthesia</span>
+                    <small>© Marc Duque Ramírez</small>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-
-      <section className="border-t border-white/15 bg-[#080a0a]">
-        <Link href="/journey" className="page-shell group grid gap-8 py-20 md:grid-cols-12 md:items-end md:py-28">
-          <div className="md:col-span-3"><p className="eyebrow text-white/30">Next · Background</p></div>
-          <h2 className="section-title md:col-span-8">Research journey</h2>
-          <span className="text-4xl text-white/25 transition group-hover:translate-x-2 group-hover:text-[#ff6847] md:text-right">→</span>
-        </Link>
+      <section className="band methods">
+        <div className="wrap">
+          <div className="split">
+            <div className="left">
+              <div className="ey">Experimental toolkit</div>
+              <h2>Methods</h2>
+              <Link className="entry" href="/research/model-systems"><span className="ey">04</span><div>
+                  <h3>Model organisms & imaging</h3>
+                  <p>Larval zebrafish, light-sheet microscopy, and transparent adult fish.</p>
+                </div><i>↗</i></Link>
+            </div>
+            <div className="right">
+              <div className="q">
+                <h3>Futility-induced passivity using virtual reality</h3>
+                <p>Control the relationship between action and sensory feedback.</p>
+              </div>
+              <div className="q">
+                <h3>Whole-brain imaging</h3>
+                <p>Follow distributed neural dynamics at cellular resolution.</p>
+              </div>
+              <div className="q">
+                <h3>Electron microscopy</h3>
+                <p>Connect functional observations to circuit architecture.</p>
+              </div>
+              <div className="q">
+                <h3>Optogenetic perturbation</h3>
+                <p>Test causal roles of defined neural and glial populations.</p>
+              </div>
+              <div className="q">
+                <h3>Quantitative behavior</h3>
+                <p>Measure the structure and timing of behavioral change.</p>
+              </div>
+              <div className="q">
+                <h3>Pharmacology</h3>
+                <p>Use compounds to perturb receptor and neuromodulatory pathways and follow the consequences across scales.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
-
-      <SiteFooter />
+      <section className="band next">
+        <div className="wrap">
+          <div className="ey">Next · Background</div>
+          <Link className="biglink" href="/journey">Research journey <i>→</i></Link>
+        </div>
+      </section>
     </main>
   );
 }
